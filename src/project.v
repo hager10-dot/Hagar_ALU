@@ -15,13 +15,33 @@ module tt_um_ALU (
     input  wire       clk,      // clock
     input  wire       rst_n     // reset_n - low to reset
 );
+    wire [2:0] A;
+    wire [2:0] B;
+    wire [1:0] opcode;
+    reg [3:0] result;
+    assign uo_out= result [3,0];
+
+    assign opcode=  ui_in [7:6];
+    assign A = ui_in[2:0];
+    assign B= ui_in [5,3];
 
   // All output pins must be assigned. If not used, assign to 0.
   assign uo_out  = ui_in + uio_in;  // Example: ou_out is the sum of ui_in and uio_in
   assign uio_out = 0;
   assign uio_oe  = 0;
-
+  assign uo_out = [7:4]=0;
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, clk, rst_n, 1'b0};
+  wire _unused = &{ena, clk, rst_n,uio_in , 1'b0};
+    always @(*) begin
+        case (opcode)
+            2'b00: result = A + B;  // Addition
+            2'b01: result = A - B;  // Subtraction
+            2'b10: result = A | B;  // OR
+            2'b11: result = A & B;  // AND
+
+            default: result = 4'b0000;
+
+        endcase
+    end
 
 endmodule
