@@ -19,7 +19,7 @@ module tt_um_ALU (
     wire [2:0] B;
     wire [1:0] opcode;
     reg [3:0] result;
-    assign uo_out= result [3:0];
+    assign uo_out[3:0]= result [3:0];
 
     assign opcode=  ui_in [7:6];
     assign A = ui_in[2:0];
