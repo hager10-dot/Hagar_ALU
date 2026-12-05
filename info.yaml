@@ -23,14 +23,14 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "A"
-  ui[1]: "A"
-  ui[2]: "A"
-  ui[3]: "B"
-  ui[4]: "B"
-  ui[5]: "B"
-  ui[6]: "opcode"
-  ui[7]: "opcode"
+  ui[0]: "A0"
+  ui[1]: "A1"
+  ui[2]: "A2"
+  ui[3]: "B0"
+  ui[4]: "B1"
+  ui[5]: "B2"
+  ui[6]: "opcode0"
+  ui[7]: "opcode1"
 
   # Outputs
   uo[0]: "result0"
